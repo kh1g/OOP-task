@@ -21,7 +21,7 @@ test.describe("BankAccount withdrawals", () => {
         const account = new BankAccount("Alice", 100);
 
         expect(() => account.withdraw(-50)).toThrow(
-            "Withdrawal amount must be greater than 0"
+            "Withdrawal amount must be greater than zero"
         );
         expect(account.getBalance()).toBe(100);
     });

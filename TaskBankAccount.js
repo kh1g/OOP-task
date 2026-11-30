@@ -16,7 +16,9 @@ class BankAccount {
 
 
     withdraw(amount) {
-        // BUG: Does not check for negative amounts!
+        if (amount <= 0) {
+            throw new Error("Withdrawal amount must be greater than zero");
+        }
         if (amount > this.#balance) {
             throw new Error("Insufficient funds!");
         }
@@ -29,3 +31,4 @@ class BankAccount {
 }
 
 module.exports = BankAccount;
+
